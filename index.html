@@ -1,0 +1,161 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPSC TRE 4 CS Test Series v1</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:system-ui,sans-serif;max-width:640px;margin:auto;padding:16px;line-height:1.5}
+button,input{font:inherit;padding:10px;margin:4px 0;width:100%;box-sizing:border-box;border-radius:8px;border:1px solid #888}
+button{cursor:pointer}label{display:block;padding:6px;border:1px solid #8884;border-radius:8px;margin:4px 0}
+.q{margin:20px 0}.ok{color:#2a9d4b}.no{color:#d64545}
+</style></head><body><h2>BPSC TRE 4 Computer Science</h2><div id="app"></div>
+<script>
+// Apps Script deploy karne ke baad Web app URL yahan daalein
+const API_URL = "https://script.google.com/macros/s/AKfycbxQpTpMuECxegeKluLiwQaNTt3W90vWrbBn_J49a3-vXAF4gxJqOsW8IwHgvoRQhb5Rfg/exec";
+// Format: question|sahi jawab|galat|galat|galat
+const BANK = {
+high:String.raw`Python mein list kaisi hoti hai?|Mutable|Immutable|Sirf numeric|Fixed size
+In mein se immutable type kaun hai?|Tuple|List|Dictionary|Set
+len("BIHAR") ka output?|5|4|6|Error
+"PYTHON"[::-1] ka output?|NOHTYP|PYTHON|NOHTY|Error
+2**3 ka output?|8|6|9|5
+7//2 ka output?|3|3.5|4|1
+Function define karne ka keyword?|def|func|function|define
+Dictionary mein data kis roop mein hota hai?|Key-value pair|Sirf values|Index-value list|Sirf keys
+Exception handle karne ke liye kya use hota hai?|try-except|if-else|for-in|def-return
+Class se bani instance ko kya kehte hain?|Object|Method|Module|Package
+Data aur methods ko ek unit mein baandhna?|Encapsulation|Inheritance|Polymorphism|Recursion
+Ek class dwara doosri ke gun prapt karna?|Inheritance|Abstraction|Encapsulation|Overloading
+File ko append mode mein kholne ka mode?|a|r|w|x
+Primary key ki khaasiyat?|Unique aur not null|Duplicate allowed|Hamesha text|Null allowed
+Table ki row ko kya kehte hain?|Tuple|Attribute|Domain|Degree
+Table ke columns ki sankhya?|Degree|Cardinality|Domain|Schema
+Data laane ka SQL command?|SELECT|UPDATE|INSERT|ALTER
+Group par condition lagane ka clause?|HAVING|WHERE|ORDER BY|DISTINCT
+1NF ki shart kya hai?|Atomic values|No transitive dependency|Sirf ek table|No foreign key
+DROP TABLE kya karta hai?|Table structure aur data hatata hai|Sirf rows hatata hai|Column jodta hai|Table ka naam badalta hai
+OSI model mein kitni layers hain?|7|4|5|6
+Router kis OSI layer par kaam karta hai?|Network|Physical|Session|Application
+HTTPS ka default port?|443|80|25|53
+Domain name ko IP address mein kaun badalta hai?|DNS|DHCP|FTP|SMTP
+IPv4 address kitne bit ka hota hai?|32|64|128|16`,
+medium:String.raw`Operating system kya hai?|System software|Application software|Hardware|Compiler
+Process control block ko short mein?|PCB|CPU|PID|ALU
+Sabse pehle aane wale process ko pehle chalana?|FCFS|SJF|Round Robin|Priority
+Round Robin kis par aadharit hai?|Time quantum|Burst size|Priority|File size
+Processes ka ek doosre ke resource ke liye hamesha rukna?|Deadlock|Paging|Spooling|Booting
+Memory ko fixed size blocks mein baantna?|Paging|Segmentation|Swapping|Caching
+Zyada paging se performance girna?|Thrashing|Fragmentation|Buffering|Polling
+Binary 1010 ka decimal?|10|8|12|5
+Decimal 15 ka hexadecimal?|F|E|10|15
+Hexadecimal ka base?|16|8|2|10
+Dono input 1 hon tabhi output 1 dene wala gate?|AND|OR|XOR|NOR
+Universal gate kaun sa hai?|NAND|AND|OR|NOT
+A + A' ka maan?|1|0|A|A'
+De Morgan: (A+B)' barabar?|A'.B'|A'+B'|A.B|A+B'
+4 variable K-map mein kitne cells?|16|8|4|32
+Stack kis siddhant par chalta hai?|LIFO|FIFO|Random|Priority
+Queue kis siddhant par chalta hai?|FIFO|LIFO|LILO ulta|Random
+Stack mein element daalna?|Push|Pop|Peek|Enqueue
+Binary search ki shart?|Data sorted ho|Data unsorted ho|Linked list ho|Data text ho
+Binary search ki worst-case complexity?|O(log n)|O(n)|O(n²)|O(1)
+Bubble sort ki worst-case complexity?|O(n²)|O(n)|O(log n)|O(n log n)
+Merge sort kis technique par hai?|Divide and conquer|Greedy|Backtracking|Brute force
+Nodes aur pointers se banne wali structure?|Linked list|Array|String|Tuple
+Postfix 2 3 + 4 * ka maan?|20|14|24|10
+Binary tree mein ek node ke adhiktam child?|2|1|3|Koi seema nahi`,
+low:String.raw`CPU ka ganana karne wala bhaag?|ALU|CU|RAM|Bus
+Sabse tez memory?|Register|Cache|RAM|Hard disk
+Power band hone par data kho dene wali memory?|RAM|ROM|SSD|DVD
+1 byte mein kitne bit?|8|4|16|1024
+CPU aur RAM ke beech tez memory?|Cache|ROM|Pen drive|Tape
+Stored program concept kisne diya?|Von Neumann|Babbage|Pascal|Boole
+Khud ko copy karke network mein failne wala malware?|Worm|Trojan|Spyware|Adware
+Upyogi program ban kar dhoka dene wala malware?|Trojan|Worm|Rootkit|Bot
+Nakli email se password churana?|Phishing|Spoofing IP|Cracking|Sniffing
+Network traffic filter karne wala system?|Firewall|Compiler|Switch|Modem
+RSA kis prakar ki cryptography hai?|Public key|Symmetric key|Hashing|Steganography
+Bharat ka IT Act kis varsh ka hai?|2000|1995|2005|2010
+Identity theft IT Act ki kis dhara mein hai?|66C|43|66D|67
+HTML ka full form?|HyperText Markup Language|HighText Machine Language|Hyper Transfer Markup Language|Home Tool Markup Language
+Web page ki styling ke liye?|CSS|SQL|FTP|SMTP
+HTML mein link ka tag?|<a>|<p>|<img>|<link-to>
+HTTP status 404 ka arth?|Not Found|OK|Server Error|Forbidden
+CSS box model mein content ke turant baahar?|Padding|Margin|Border|Outline
+Online ready software service model?|SaaS|IaaS|PaaS|LAN
+Virtual machine aur storage dene wala cloud model?|IaaS|SaaS|PaaS|DaaS
+Big Data ke V mein kaun shamil hai?|Velocity|Vector|Virus|Voltage
+Excel formula kis chinh se shuru hota hai?|=|#|$|&
+Excel mein jod ka function?|SUM|ADDUP|TOTALS|PLUS
+IoT ka full form?|Internet of Things|Internet of Tools|Input of Things|Interface of Technology
+Machine ka data se seekhna?|Machine Learning|Data entry|Formatting|Compiling`,
+extra:String.raw`Python mein comment kis chinh se shuru hota hai?|#|//|<!--|%
+SQL mein nayi row jodne ka command?|INSERT|SELECT|CREATE|GRANT
+Email bhejne ka protocol?|SMTP|POP3|HTTP|ARP
+Source code ko ek saath translate karne wala?|Compiler|Interpreter|Loader|Editor
+LAN ka full form?|Local Area Network|Large Area Network|Long Access Node|Local Access Number`};
+const parse=s=>s.split("\n").map(l=>l.split("|"));
+const TESTS=[];
+[["high","High",5],["medium","Medium",3],["low","Low",2]].forEach(([k,n,c])=>{
+  for(let i=1;i<=c;i++) TESTS.push({name:n+" Test "+i,qs:i==1?parse(BANK[k]):null});
+});
+for(let i=1;i<=3;i++) TESTS.push({name:"Mixed Test "+i,qs:i==1?Object.values(BANK).flatMap(parse):null});
+
+const app=document.getElementById("app");
+let user=null,timer;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,text,parent=app)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;parent.appendChild(e);return e};
+
+function login(){
+  app.innerHTML="";
+  const n=el("input"),m=el("input");n.placeholder="Aapka naam";m.placeholder="10 digit mobile";m.inputMode="numeric";
+  el("button","Start").onclick=()=>{
+    if(!n.value.trim()||!/^\d{10}$/.test(m.value))return alert("Naam aur sahi mobile number daalein");
+    user={name:n.value.trim(),mobile:m.value};menu();
+  };
+}
+function menu(){
+  app.innerHTML="";el("p","Namaste "+user.name+". Test chunein (negative marking 1/3).");
+  TESTS.forEach(t=>{const b=el("button",t.name+(t.qs?" ("+t.qs.length+" Q)":" - jald aayega"));b.disabled=!t.qs;b.onclick=()=>start(t)});
+  el("button","Logout").onclick=login;
+}
+function start(t){
+  app.innerHTML="";scrollTo(0,0);
+  const began=Date.now();el("h3",t.name);const clock=el("p");
+  clearInterval(timer);timer=setInterval(()=>{const s=(Date.now()-began)/1000|0;clock.textContent="Samay: "+(s/60|0)+" min "+s%60+" sec"},1000);
+  const qs=shuffle(t.qs).map(([q,a,...w])=>({q,a,opts:shuffle([a,...w])}));
+  qs.forEach((x,i)=>{
+    const d=el("div");d.className="q";el("b",(i+1)+". "+x.q,d);x.box=d;
+    x.opts.forEach(o=>{const l=el("label",undefined,d),r=el("input",undefined,l);r.type="radio";r.name="q"+i;r.value=o;r.style.width="auto";l.append(" "+o)});
+  });
+  const b=el("button","Submit");
+  b.onclick=()=>{
+    if(!confirm("Test submit karein?"))return;
+    clearInterval(timer);b.remove();
+    let c=0,w=0;
+    qs.forEach(x=>{
+      const s=x.box.querySelector("input:checked");
+      x.box.querySelectorAll("input").forEach(r=>r.disabled=true);
+      if(s)s.value===x.a?c++:w++;
+      const p=el("div",(s&&s.value===x.a?"✔ Sahi":"✘ Sahi jawab: "+x.a),x.box);p.className=s&&s.value===x.a?"ok":"no";
+    });
+    const r={name:user.name,mobile:user.mobile,test:t.name,total:qs.length,correct:c,wrong:w,skipped:qs.length-c-w,
+      score:+(c-w/3).toFixed(2),seconds:Math.round((Date.now()-began)/1000)};
+    const h=el("h3","Score: "+r.score+" / "+r.total+" (Sahi "+c+", Galat "+w+", Chhode "+r.skipped+")");
+    const st=el("p"),back=el("button","Menu par jaayein");back.onclick=menu;
+    app.prepend(h,st,back);scrollTo(0,0);save(r,st);
+  };
+}
+async function save(r,st){
+  if(!API_URL){st.textContent="Score save nahi hua: API_URL set nahi hai.";return}
+  st.textContent="Score save ho raha hai...";
+  try{
+    const res=await fetch(API_URL,{method:"POST",body:JSON.stringify(r)});
+    if((await res.text())!=="OK")throw 0;
+    st.textContent="Score Google Sheet mein save ho gaya.";
+  }catch(e){
+    st.textContent="Score save nahi ho paya. ";
+    el("button","Dobara try karein",st).onclick=()=>save(r,st);
+  }
+}
+login();
+</script></body></html>
